@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="590" viewBox="0 0 1600 590" role="img" aria-labelledby="title desc">
+  <title id="title">Azure AKS DevSecOps and GitOps portfolio lab architecture</title>
+  <desc id="desc">Planned flow from GitHub source through automated tests, SonarCloud, Trivy, and Docker Hub to Argo CD-managed workloads on Azure Kubernetes Service, with metrics and logs sent to Grafana Cloud.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a31"/><stop offset="1" stop-color="#182b48"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#51c7f5"/><stop offset="1" stop-color="#7b8cff"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7ea9cf"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif}.title{font-size:30px;font-weight:700;fill:#f4f8ff}.sub{font-size:15px;fill:#aebed3}.lane{fill:#15243a;stroke:#354b68;stroke-width:1.5}.laneTitle{font-size:15px;font-weight:700;letter-spacing:1px;fill:#77d4ff}.laneGreen{fill:#69e0bb}.laneGold{fill:#ffd36b}.box{fill:#101b2e;stroke-width:2}.boxTitle{font-size:16px;font-weight:700;fill:#f3f7ff}.boxSub{font-size:12px;fill:#aebed3}.flow{stroke:#7ea9cf;stroke-width:2;fill:none;marker-end:url(#arrow)}.caption{font-size:12px;fill:#aec0d7}
+    </style>
+  </defs>
+  <rect width="1600" height="590" rx="24" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1598" height="588" rx="23" fill="none" stroke="#344b6b" stroke-width="2"/>
+  <text x="56" y="62" class="title">CLOUD-NATIVE DEVSECOPS &amp; GITOPS</text>
+  <text x="57" y="91" class="sub">AZURE AKS PORTFOLIO LAB  ·  TARGET ARCHITECTURE</text>
+  <rect x="56" y="120" width="930" height="310" rx="15" class="lane"/>
+  <text x="80" y="153" class="laneTitle">01  SOURCE &amp; CI SECURITY GATES</text>
+  <rect x="1010" y="120" width="534" height="310" rx="15" class="lane" stroke="#2b806b"/>
+  <text x="1034" y="153" class="laneTitle laneGreen">02  AZURE KUBERNETES SERVICE</text>
+  <rect x="80" y="190" width="175" height="92" rx="11" class="box" stroke="#48bdf0"/>
+  <text x="167" y="222" text-anchor="middle" class="boxTitle">GitHub Repository</text>
+  <text x="167" y="246" text-anchor="middle" class="boxSub">Service · tests · manifests</text>
+  <text x="167" y="265" text-anchor="middle" class="boxSub">push / pull request</text>
+  <rect x="304" y="190" width="190" height="92" rx="11" class="box" stroke="#48bdf0"/>
+  <text x="399" y="222" text-anchor="middle" class="boxTitle">GitHub Actions</text>
+  <text x="399" y="246" text-anchor="middle" class="boxSub">Test · build · scan</text>
+  <text x="399" y="265" text-anchor="middle" class="boxSub">CI workflow</text>
+  <rect x="550" y="176" width="184" height="83" rx="11" class="box" stroke="#f2b84b"/>
+  <text x="642" y="208" text-anchor="middle" class="boxTitle">SonarCloud</text>
+  <text x="642" y="232" text-anchor="middle" class="boxSub">Code quality analysis</text>
+  <rect x="550" y="286" width="184" height="83" rx="11" class="box" stroke="#f2b84b"/>
+  <text x="642" y="318" text-anchor="middle" class="boxTitle">Trivy</text>
+  <text x="642" y="342" text-anchor="middle" class="boxSub">Image vulnerability scan</text>
+  <rect x="790" y="220" width="160" height="92" rx="11" class="box" stroke="#8a9bff"/>
+  <text x="870" y="252" text-anchor="middle" class="boxTitle">Docker Hub</text>
+  <text x="870" y="276" text-anchor="middle" class="boxSub">Commit-SHA image tag</text>
+  <path d="M255 236h44" class="flow"/><path d="M494 216h48" class="flow"/><path d="M494 256h48" class="flow"/>
+  <path d="M734 217h48" class="flow"/><path d="M734 328h45v-72" class="flow"/>
+  <rect x="1034" y="190" width="205" height="92" rx="11" class="box" stroke="#49d1a5"/>
+  <text x="1136" y="222" text-anchor="middle" class="boxTitle">Argo CD</text>
+  <text x="1136" y="246" text-anchor="middle" class="boxSub">GitOps reconciliation</text>
+  <text x="1136" y="265" text-anchor="middle" class="boxSub">desired state from Git</text>
+  <rect x="1280" y="190" width="238" height="92" rx="11" class="box" stroke="#49d1a5"/>
+  <text x="1399" y="222" text-anchor="middle" class="boxTitle">AKS Workloads</text>
+  <text x="1399" y="246" text-anchor="middle" class="boxSub">Containerized service</text>
+  <text x="1399" y="265" text-anchor="middle" class="boxSub">health · metrics · logs</text>
+  <path d="M950 240h78" class="flow"/><path d="M1239 236h36" class="flow"/>
+  <rect x="1060" y="316" width="190" height="76" rx="11" class="box" stroke="#f2b84b"/>
+  <text x="1155" y="345" text-anchor="middle" class="boxTitle">Grafana Alloy</text>
+  <text x="1155" y="369" text-anchor="middle" class="boxSub">Collects telemetry</text>
+  <rect x="1300" y="316" width="218" height="76" rx="11" class="box" stroke="#f2b84b"/>
+  <text x="1409" y="345" text-anchor="middle" class="boxTitle">Grafana Cloud</text>
+  <text x="1409" y="369" text-anchor="middle" class="boxSub">Metrics · logs · dashboards</text>
+  <path d="M1399 282v72h-138" class="flow"/><path d="M1250 354h44" class="flow"/>
+  <rect x="56" y="462" width="1488" height="78" rx="13" fill="#101b2e" stroke="#354b68" stroke-width="1.5"/>
+  <text x="82" y="493" class="laneTitle laneGold">AZURE FOUNDATION</text>
+  <text x="82" y="519" class="caption">Terraform (planned)  ·  AKS cluster  ·  networking  ·  managed identity  ·  budget alerts &amp; teardown</text>
+  <text x="1517" y="566" text-anchor="end" class="caption">DESIGN ONLY · IMPLEMENTATION AND VALIDATION TRACKED IN THIS REPOSITORY</text>
+</svg>
