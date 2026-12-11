@@ -1,33 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="590" viewBox="0 0 1500 590" role="img" aria-labelledby="title desc">
-  <title id="title">Cloud-native DevSecOps and GitOps pipeline on Azure AKS</title>
-  <desc id="desc">Three-zone architecture: GitHub CI and security gates at left, Azure AKS with Argo CD and workloads at right, Grafana Cloud observability across the bottom.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="650" viewBox="0 0 1500 650" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 1. Azure AKS DevSecOps and GitOps architecture flow</title>
+  <desc id="desc">Developer Git push flows through GitHub Actions tests, SonarQube Quality Gate, Trivy configuration and secret scanning, Docker build, Trivy image scanning, Docker Hub, and Argo CD deployment to Azure AKS. Grafana Alloy sends AKS telemetry to Grafana Cloud.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1729"/><stop offset="1" stop-color="#14243a"/></linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#38a8dd"/></marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#38a8dd"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1bb993"/></marker>
     <style>
-      text{font-family:Inter,Segoe UI,Arial,sans-serif}.headline{font-size:23px;font-weight:700;fill:#f4f7fc}.subtitle{font-size:13px;fill:#aebbd0}.zone{fill:#1b2a40;stroke:#35455e;stroke-width:2}.blue{font-size:14px;font-weight:700;letter-spacing:.5px;fill:#54c6f5}.green{fill:#42d5a5}.gold{fill:#ffd04f}.card{fill:#111d30;stroke-width:2}.ct{font-size:14px;font-weight:700;fill:#f4f7fc}.cs{font-size:11px;fill:#aab8cd}.infra{fill:#101a2b;stroke:#46556e;stroke-width:1.5}.edge{fill:none;stroke:#38a8dd;stroke-width:2;marker-end:url(#arrow)}.edgeG{fill:none;stroke:#1bb993;stroke-width:2;marker-end:url(#arrow)}.edgeY{fill:none;stroke:#e99b1c;stroke-width:2;marker-end:url(#arrow)}
+      text{font-family:Inter,Segoe UI,Arial,sans-serif}.title{font-size:25px;font-weight:700;fill:#f4f7fc}.sub{font-size:14px;fill:#aebbd0}.box{fill:#111d30;stroke:#35b7ee;stroke-width:2}.security{stroke:#ed9e18}.green{stroke:#12b38a}.label{font-size:16px;font-weight:700;fill:#f4f7fc}.small{font-size:12px;fill:#aab8cd}.arrow{fill:none;stroke:#38a8dd;stroke-width:3;marker-end:url(#arrow)}.telemetry{fill:none;stroke:#1bb993;stroke-width:3;marker-end:url(#arrowGreen)}
     </style>
   </defs>
-  <rect width="1500" height="590" rx="22" fill="#eef2f7"/>
-  <rect x="22" y="18" width="1456" height="554" rx="17" fill="url(#bg)"/>
-  <text x="56" y="59" class="headline">CLOUD-NATIVE DEVSECOPS &amp; GITOPS PIPELINE (AZURE AKS)</text>
-  <text x="57" y="82" class="subtitle">GitHub Actions CI  •  SonarCloud Quality Gate  •  Trivy Scan  •  Docker Hub  •  Argo CD GitOps  •  Grafana Cloud</text>
-  <rect x="48" y="105" width="690" height="337" rx="12" class="zone"/>
-  <text x="68" y="132" class="blue">1. CI &amp; DEVSECOPS QUALITY GATES (GITHUB)</text>
-  <rect x="762" y="105" width="690" height="337" rx="12" class="zone" stroke="#168e6b"/>
-  <text x="782" y="132" class="blue green">2. MICROSOFT AZURE — AKS KUBERNETES CLUSTER</text>
-  <rect x="71" y="157" width="145" height="82" rx="8" class="card" stroke="#35b7ee"/><text x="143" y="183" text-anchor="middle" class="ct">GitHub Repo</text><text x="143" y="203" text-anchor="middle" class="cs">App Code + Helm</text><text x="143" y="220" text-anchor="middle" class="cs">git push (main)</text>
-  <rect x="258" y="157" width="158" height="82" rx="8" class="card" stroke="#35b7ee"/><text x="337" y="183" text-anchor="middle" class="ct">GitHub Actions</text><text x="337" y="203" text-anchor="middle" class="cs">Test, Build &amp; Tag</text><text x="337" y="220" text-anchor="middle" class="cs">CI Orchestrator</text>
-  <rect x="72" y="278" width="155" height="78" rx="8" class="card" stroke="#ed9e18"/><text x="149" y="307" text-anchor="middle" class="ct gold">SonarCloud</text><text x="149" y="328" text-anchor="middle" class="cs">SAST &amp; Coverage</text><text x="149" y="344" text-anchor="middle" class="cs">Quality Gate</text>
-  <rect x="258" y="278" width="158" height="78" rx="8" class="card" stroke="#ed9e18"/><text x="337" y="307" text-anchor="middle" class="ct gold">Trivy Scanner</text><text x="337" y="328" text-anchor="middle" class="cs">CVE &amp; OS Audit</text><text x="337" y="344" text-anchor="middle" class="cs">Fail on HIGH/CRIT</text>
-  <rect x="475" y="209" width="145" height="82" rx="8" class="card" stroke="#078fc5"/><text x="547" y="238" text-anchor="middle" class="ct" fill="#58c8f5">Docker Hub</text><text x="547" y="258" text-anchor="middle" class="cs">Image Registry</text><text x="547" y="275" text-anchor="middle" class="cs">tag: git-sha</text>
-  <path d="M216 198h36" class="edge"/><path d="M337 239v33" class="edge"/><path d="M277 239l-98 34" class="edgeY"/><path d="M416 195h41l13 42" class="edge"/><text x="421" y="181" class="cs">Push Image</text>
-  <rect x="786" y="157" width="160" height="82" rx="8" class="card" stroke="#12b38a"/><text x="866" y="183" text-anchor="middle" class="ct green">Argo CD</text><text x="866" y="203" text-anchor="middle" class="cs">GitOps Controller</text><text x="866" y="220" text-anchor="middle" class="cs">Auto-Sync Manifests</text>
-  <rect x="984" y="157" width="172" height="82" rx="8" class="card" stroke="#35b7ee"/><text x="1070" y="183" text-anchor="middle" class="ct">App Pods</text><text x="1070" y="203" text-anchor="middle" class="cs">Microservice (2x)</text><text x="1070" y="220" text-anchor="middle" class="cs">/metrics &amp; /health</text>
-  <rect x="1194" y="157" width="225" height="82" rx="8" class="card" stroke="#ed9e18"/><text x="1306" y="183" text-anchor="middle" class="ct gold">Grafana Alloy</text><text x="1306" y="203" text-anchor="middle" class="cs">DaemonSet Agent</text><text x="1306" y="220" text-anchor="middle" class="cs">Logs + Metrics</text>
-  <path d="M620 248h155" class="edge"/><text x="662" y="237" class="cs">Pull Image</text><path d="M946 198h33" class="edgeG"/><path d="M1156 198h32" class="edgeY"/>
-  <rect x="786" y="282" width="633" height="96" rx="8" class="infra"/><text x="1102" y="309" text-anchor="middle" class="ct">Azure Infrastructure Layer (Terraform / Azure CLI)</text><text x="1102" y="335" text-anchor="middle" class="cs">AKS Managed Control Plane  •  Node Pool  •  Azure Load Balancer  •  VNet</text><text x="1102" y="357" text-anchor="middle" class="cs">Kubelet pulls container images from Docker Hub</text>
-  <path d="M866 239v33" class="edgeG"/><path d="M1070 239v33" class="edge"/><text x="1110" y="421" class="cs">HTTPS Remote Write</text><path d="M1306 239v175" class="edgeY"/>
-  <rect x="48" y="464" width="1404" height="82" rx="10" class="zone" stroke="#d58b15"/><text x="70" y="493" class="blue gold">3. GRAFANA CLOUD (MANAGED OBSERVABILITY SAAS)</text><text x="70" y="521" class="cs">Prometheus (Mimir) Cluster Metrics  •  Loki Pod Logs  •  Kubernetes Monitoring Dashboards  •  Alerting Rules</text>
-  <text x="1430" y="561" text-anchor="end" class="subtitle">TARGET ARCHITECTURE · DEPLOYMENT REQUIRES ACCOUNT CONFIGURATION</text>
+  <rect width="1500" height="650" rx="20" fill="#eef2f7"/>
+  <rect x="18" y="18" width="1464" height="614" rx="16" fill="url(#bg)"/>
+  <text x="55" y="62" class="title">FIGURE 1. END-TO-END DEVSECOPS &amp; GITOPS FLOW (AZURE AKS)</text>
+  <text x="56" y="91" class="sub">Quality-gated CI, scanned image delivery, GitOps deployment, and managed observability</text>
+
+  <rect x="55" y="135" width="190" height="100" rx="10" class="box"/>
+  <text x="150" y="172" text-anchor="middle" class="label">Developer</text>
+  <text x="150" y="198" text-anchor="middle" class="small">Git push / pull request</text>
+
+  <rect x="285" y="135" width="205" height="100" rx="10" class="box"/>
+  <text x="387" y="172" text-anchor="middle" class="label">GitHub Actions</text>
+  <text x="387" y="198" text-anchor="middle" class="small">Tests and CI orchestration</text>
+
+  <rect x="530" y="135" width="210" height="100" rx="10" class="box security"/>
+  <text x="635" y="172" text-anchor="middle" class="label">SonarQube</text>
+  <text x="635" y="198" text-anchor="middle" class="small">Quality Gate must pass</text>
+
+  <rect x="780" y="135" width="230" height="100" rx="10" class="box security"/>
+  <text x="895" y="172" text-anchor="middle" class="label">Trivy configuration scan</text>
+  <text x="895" y="198" text-anchor="middle" class="small">IaC, Kubernetes config, secrets</text>
+
+  <path d="M245 185h34" class="arrow"/><path d="M490 185h34" class="arrow"/><path d="M740 185h34" class="arrow"/>
+  <text x="1030" y="170" class="small">After gate and config scan pass:</text>
+  <path d="M1010 185 C1110 185 1180 260 1320 320" class="arrow"/>
+
+  <rect x="1260" y="315" width="185" height="100" rx="10" class="box"/>
+  <text x="1352" y="352" text-anchor="middle" class="label">Docker build</text>
+  <text x="1352" y="378" text-anchor="middle" class="small">Create application image</text>
+
+  <rect x="1020" y="315" width="200" height="100" rx="10" class="box security"/>
+  <text x="1120" y="352" text-anchor="middle" class="label">Trivy image scan</text>
+  <text x="1120" y="378" text-anchor="middle" class="small">HIGH / CRITICAL CVEs</text>
+
+  <rect x="780" y="315" width="200" height="100" rx="10" class="box"/>
+  <text x="880" y="352" text-anchor="middle" class="label">Docker Hub</text>
+  <text x="880" y="378" text-anchor="middle" class="small">Push commit-SHA image</text>
+
+  <rect x="540" y="315" width="200" height="100" rx="10" class="box green"/>
+  <text x="640" y="352" text-anchor="middle" class="label">Argo CD</text>
+  <text x="640" y="378" text-anchor="middle" class="small">Sync GitOps manifest</text>
+
+  <rect x="300" y="315" width="200" height="100" rx="10" class="box green"/>
+  <text x="400" y="352" text-anchor="middle" class="label">Azure AKS</text>
+  <text x="400" y="378" text-anchor="middle" class="small">Run application workloads</text>
+
+  <path d="M1260 365h-34" class="arrow"/><path d="M1020 365h-34" class="arrow"/><path d="M780 365h-34" class="arrow"/><path d="M540 365h-34" class="arrow"/>
+  <text x="590" y="445" class="small">CI commits the image tag to Git; Argo CD applies that manifest. AKS nodes pull the image from Docker Hub.</text>
+
+  <rect x="430" y="490" width="350" height="85" rx="10" class="box green"/>
+  <text x="605" y="525" text-anchor="middle" class="label">Grafana Alloy in AKS</text>
+  <text x="605" y="551" text-anchor="middle" class="small">Collect cluster metrics, events, and pod logs</text>
+
+  <rect x="960" y="490" width="350" height="85" rx="10" class="box security"/>
+  <text x="1135" y="525" text-anchor="middle" class="label">Grafana Cloud</text>
+  <text x="1135" y="551" text-anchor="middle" class="small">Remote telemetry, dashboards, and monitoring</text>
+
+  <path d="M400 415v70h205" class="telemetry"/>
+  <path d="M780 532h170" class="telemetry"/>
+  <text x="1415" y="607" text-anchor="end" class="sub">TARGET ARCHITECTURE · ACCOUNT AND CLUSTER CONFIGURATION REQUIRED</text>
 </svg>
