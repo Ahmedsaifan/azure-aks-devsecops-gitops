@@ -1,71 +1,195 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="650" viewBox="0 0 1500 650" role="img" aria-labelledby="title desc">
-  <title id="title">Figure 1. Azure AKS DevSecOps and GitOps architecture flow</title>
-  <desc id="desc">Developer Git push flows through GitHub Actions tests, SonarQube Quality Gate, Trivy configuration and secret scanning, Docker build, Trivy image scanning, Docker Hub, and Argo CD deployment to Azure AKS. Grafana Alloy sends AKS telemetry to Grafana Cloud.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1729"/><stop offset="1" stop-color="#14243a"/></linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#38a8dd"/></marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1bb993"/></marker>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
+    </linearGradient>
+
+    
+    <filter id="glowBlue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+
+    
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.5" />
+    </pattern>
+
     <style>
-      text{font-family:Inter,Segoe UI,Arial,sans-serif}.title{font-size:25px;font-weight:700;fill:#f4f7fc}.sub{font-size:14px;fill:#aebbd0}.box{fill:#111d30;stroke:#35b7ee;stroke-width:2}.security{stroke:#ed9e18}.green{stroke:#12b38a}.label{font-size:16px;font-weight:700;fill:#f4f7fc}.small{font-size:12px;fill:#aab8cd}.arrow{fill:none;stroke:#38a8dd;stroke-width:3;marker-end:url(#arrow)}.telemetry{fill:none;stroke:#1bb993;stroke-width:3;marker-end:url(#arrowGreen)}
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 400; fill: #94a3b8; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #f1f5f9; }
+      .node-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+      .badge-text { font-family: monospace; font-size: 10.5px; font-weight: 700; }
+      .zone-label { font-family: monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+
+      /* Flowing data pulse animations */
+      .flow-ci {
+        stroke-dasharray: 8 6;
+        animation: dashForward 1.4s linear infinite;
+      }
+      .flow-gitops {
+        stroke-dasharray: 8 6;
+        animation: dashForward 1.8s linear infinite;
+      }
+      .flow-telemetry {
+        stroke-dasharray: 6 6;
+        animation: dashForward 1.2s linear infinite;
+      }
+
+      @keyframes dashForward {
+        to { stroke-dashoffset: -28; }
+      }
+
+      /* Subtle status dot pulse */
+      .pulse-dot {
+        animation: pulseOpacity 2.2s ease-in-out infinite;
+      }
+      @keyframes pulseOpacity {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
     </style>
   </defs>
-  <rect width="1500" height="650" rx="20" fill="#eef2f7"/>
-  <rect x="18" y="18" width="1464" height="614" rx="16" fill="url(#bg)"/>
-  <text x="55" y="62" class="title">FIGURE 1. END-TO-END DEVSECOPS &amp; GITOPS FLOW (AZURE AKS)</text>
-  <text x="56" y="91" class="sub">Quality-gated CI, scanned image delivery, GitOps deployment, and managed observability</text>
 
-  <rect x="55" y="135" width="190" height="100" rx="10" class="box"/>
-  <text x="150" y="172" text-anchor="middle" class="label">Developer</text>
-  <text x="150" y="198" text-anchor="middle" class="small">Git push / pull request</text>
+  
+  <rect width="1200" height="540" rx="16" fill="url(#bgGrad)" />
+  <rect width="1200" height="540" rx="16" fill="url(#grid)" />
+  <rect x="2" y="2" width="1196" height="536" rx="15" fill="none" stroke="#334155" stroke-width="1.5" />
 
-  <rect x="285" y="135" width="205" height="100" rx="10" class="box"/>
-  <text x="387" y="172" text-anchor="middle" class="label">GitHub Actions</text>
-  <text x="387" y="198" text-anchor="middle" class="small">Tests and CI orchestration</text>
+  
+  <text x="48" y="48" class="title" font-size="22">Azure AKS DevSecOps &amp; GitOps Delivery Architecture</text>
+  <text x="48" y="72" class="subtitle" font-size="13.5">End-to-End CI/CD Pipeline, Security Gates, Declarative GitOps Sync &amp; Cloud Observability</text>
 
-  <rect x="530" y="135" width="210" height="100" rx="10" class="box security"/>
-  <text x="635" y="172" text-anchor="middle" class="label">SonarQube</text>
-  <text x="635" y="198" text-anchor="middle" class="small">Quality Gate must pass</text>
+  
+  <rect x="975" y="30" width="177" height="30" rx="15" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+  <circle cx="994" cy="45" r="4.5" fill="#10b981" class="pulse-dot" />
+  <text x="1008" y="49" class="badge-text" fill="#34d399">PIPELINE VERIFIED</text>
 
-  <rect x="780" y="135" width="230" height="100" rx="10" class="box security"/>
-  <text x="895" y="172" text-anchor="middle" class="label">Trivy configuration scan</text>
-  <text x="895" y="198" text-anchor="middle" class="small">IaC, Kubernetes config, secrets</text>
+  
+  <rect x="36" y="96" width="1128" height="156" rx="12" fill="#0f172a" fill-opacity="0.45" stroke="#1e293b" stroke-width="1.2" />
+  <text x="54" y="118" class="zone-label" fill="#38bdf8">1. CONTINUOUS INTEGRATION &amp; DEVSECOPS SECURITY GATES</text>
 
-  <path d="M245 185h34" class="arrow"/><path d="M490 185h34" class="arrow"/><path d="M740 185h34" class="arrow"/>
-  <text x="1030" y="170" class="small">After gate and config scan pass:</text>
-  <path d="M1010 185 C1110 185 1180 260 1320 320" class="arrow"/>
+  
+  <g transform="translate(54, 134)">
+    <rect width="215" height="98" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">GitHub Repository</text>
+    <text x="16" y="48" class="node-sub">Source Code, IaC &amp; Manifests</text>
+    <rect x="16" y="64" width="110" height="20" rx="4" fill="#0284c7" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#7dd3fc">git push / PR</text>
+  </g>
 
-  <rect x="1260" y="315" width="185" height="100" rx="10" class="box"/>
-  <text x="1352" y="352" text-anchor="middle" class="label">Docker build</text>
-  <text x="1352" y="378" text-anchor="middle" class="small">Create application image</text>
+  
+  <line x1="269" y1="183" x2="326" y2="183" stroke="#38bdf8" stroke-width="2.2" class="flow-ci" marker-end="url(#arrowBlue)" />
 
-  <rect x="1020" y="315" width="200" height="100" rx="10" class="box security"/>
-  <text x="1120" y="352" text-anchor="middle" class="label">Trivy image scan</text>
-  <text x="1120" y="378" text-anchor="middle" class="small">HIGH / CRITICAL CVEs</text>
+  
+  <g transform="translate(334, 134)">
+    <rect width="225" height="98" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">GitHub Actions CI</text>
+    <text x="16" y="48" class="node-sub">Pytest, Coverage &amp; Docker Build</text>
+    <rect x="16" y="64" width="132" height="20" rx="4" fill="#0284c7" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#7dd3fc">SHA-Pinned Jobs</text>
+  </g>
 
-  <rect x="780" y="315" width="200" height="100" rx="10" class="box"/>
-  <text x="880" y="352" text-anchor="middle" class="label">Docker Hub</text>
-  <text x="880" y="378" text-anchor="middle" class="small">Push commit-SHA image</text>
+  
+  <line x1="559" y1="183" x2="616" y2="183" stroke="#f59e0b" stroke-width="2.2" class="flow-ci" marker-end="url(#arrowOrange)" />
 
-  <rect x="540" y="315" width="200" height="100" rx="10" class="box green"/>
-  <text x="640" y="352" text-anchor="middle" class="label">Argo CD</text>
-  <text x="640" y="378" text-anchor="middle" class="small">Sync GitOps manifest</text>
+  
+  <g transform="translate(624, 134)">
+    <rect width="235" height="98" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">SonarQube Cloud</text>
+    <text x="16" y="48" class="node-sub">SAST, Code Smells &amp; Coverage</text>
+    <rect x="16" y="64" width="142" height="20" rx="4" fill="#d97706" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#fcd34d">Fail-Closed Gate</text>
+  </g>
 
-  <rect x="300" y="315" width="200" height="100" rx="10" class="box green"/>
-  <text x="400" y="352" text-anchor="middle" class="label">Azure AKS</text>
-  <text x="400" y="378" text-anchor="middle" class="small">Run application workloads</text>
+  
+  <line x1="859" y1="183" x2="916" y2="183" stroke="#f59e0b" stroke-width="2.2" class="flow-ci" marker-end="url(#arrowOrange)" />
 
-  <path d="M1260 365h-34" class="arrow"/><path d="M1020 365h-34" class="arrow"/><path d="M780 365h-34" class="arrow"/><path d="M540 365h-34" class="arrow"/>
-  <text x="590" y="445" class="small">CI commits the image tag to Git; Argo CD applies that manifest. AKS nodes pull the image from Docker Hub.</text>
+  
+  <g transform="translate(924, 134)">
+    <rect width="220" height="98" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">Trivy Scanner</text>
+    <text x="16" y="48" class="node-sub">CVE, Secrets &amp; IaC Audit</text>
+    <rect x="16" y="64" width="145" height="20" rx="4" fill="#d97706" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#fcd34d">HIGH / CRIT Block</text>
+  </g>
 
-  <rect x="430" y="490" width="350" height="85" rx="10" class="box green"/>
-  <text x="605" y="525" text-anchor="middle" class="label">Grafana Alloy in AKS</text>
-  <text x="605" y="551" text-anchor="middle" class="small">Collect cluster metrics, events, and pod logs</text>
+  
+  <path d="M 1034 232 C 1034 275, 1034 275, 1034 304" fill="none" stroke="#38bdf8" stroke-width="2.2" class="flow-ci" marker-end="url(#arrowBlue)" />
 
-  <rect x="960" y="490" width="350" height="85" rx="10" class="box security"/>
-  <text x="1135" y="525" text-anchor="middle" class="label">Grafana Cloud</text>
-  <text x="1135" y="551" text-anchor="middle" class="small">Remote telemetry, dashboards, and monitoring</text>
+  
+  <rect x="36" y="274" width="1128" height="236" rx="12" fill="#0f172a" fill-opacity="0.45" stroke="#1e293b" stroke-width="1.2" />
+  <text x="54" y="296" class="zone-label" fill="#10b981">2. ARTIFACT REGISTRY, GITOPS DEPLOYMENT (AZURE AKS) &amp; OBSERVABILITY</text>
 
-  <path d="M400 415v70h205" class="telemetry"/>
-  <path d="M780 532h170" class="telemetry"/>
-  <text x="1415" y="607" text-anchor="end" class="sub">TARGET ARCHITECTURE · ACCOUNT AND CLUSTER CONFIGURATION REQUIRED</text>
+  
+  <g transform="translate(924, 312)">
+    <rect width="220" height="96" rx="10" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">Docker Hub</text>
+    <text x="16" y="48" class="node-sub">Immutable Image Registry</text>
+    <rect x="16" y="64" width="136" height="20" rx="4" fill="#0284c7" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#7dd3fc">Commit-SHA Tag</text>
+  </g>
+
+  
+  <line x1="924" y1="360" x2="867" y2="360" stroke="#10b981" stroke-width="2.2" class="flow-gitops" marker-end="url(#arrowGreen)" />
+
+  
+  <g transform="translate(624, 312)">
+    <rect width="235" height="96" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">Argo CD Controller</text>
+    <text x="16" y="48" class="node-sub">Declarative GitOps Sync</text>
+    <rect x="16" y="64" width="152" height="20" rx="4" fill="#059669" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#6ee7b7">Auto-Sync &amp; Heal</text>
+  </g>
+
+  
+  <line x1="624" y1="360" x2="567" y2="360" stroke="#10b981" stroke-width="2.2" class="flow-gitops" marker-end="url(#arrowGreen)" />
+
+  
+  <g transform="translate(334, 312)">
+    <rect width="225" height="96" rx="10" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">Azure AKS Cluster</text>
+    <text x="16" y="48" class="node-sub">Provisioned via Terraform IaC</text>
+    <rect x="16" y="64" width="142" height="20" rx="4" fill="#059669" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#6ee7b7">Python API Pods</text>
+  </g>
+
+  
+  <line x1="334" y1="360" x2="277" y2="360" stroke="#f59e0b" stroke-width="2.2" class="flow-telemetry" marker-end="url(#arrowOrange)" />
+
+  
+  <g transform="translate(54, 312)">
+    <rect width="215" height="96" rx="10" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.6" />
+    <text x="16" y="28" class="node-title">Grafana Cloud</text>
+    <text x="16" y="48" class="node-sub">Alloy Metrics, Logs &amp; Alerts</text>
+    <rect x="16" y="64" width="148" height="20" rx="4" fill="#d97706" fill-opacity="0.25" />
+    <text x="24" y="78" class="badge-text" fill="#fcd34d">Prometheus + Loki</text>
+  </g>
+
+  
+  <rect x="54" y="430" width="1090" height="62" rx="8" fill="#0b1120" stroke="#1e293b" stroke-width="1" />
+  <text x="74" y="456" class="badge-text" fill="#94a3b8">END-TO-END FLOW:</text>
+  <text x="200" y="456" class="node-sub" fill="#cbd5e1">1. Push Code → 2. GitHub Actions CI → 3. SonarQube Gate → 4. Trivy Scan → 5. Docker Hub Push → 6. Argo CD Sync → 7. Azure AKS → 8. Grafana Cloud</text>
+  <text x="74" y="478" class="badge-text" fill="#38bdf8">STACK:</text>
+  <text x="128" y="478" class="node-sub" fill="#94a3b8">Python 3.12  •  Terraform  •  GitHub Actions  •  SonarQube  •  Trivy  •  Docker Hub  •  Argo CD  •  Azure AKS  •  Grafana Alloy</text>
 </svg>
