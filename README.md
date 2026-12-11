@@ -149,3 +149,29 @@ terraform -chdir=terraform destroy
 ```
 
 Verify the Azure resource group is removed; separately clean up registry images, the monitoring namespace/Secret, and paid Grafana Cloud features you no longer need.
+
+---
+
+## 👨‍💻 Author & Maintainer
+
+<table>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/Ahmedsaifan">
+        <img src="https://github.com/Ahmedsaifan.png" width="100px;" alt="Ahmed Saifan"/><br />
+        <sub><b>Ahmed Saifan</b></sub>
+      </a>
+    </td>
+    <td>
+      <strong>Cloud &amp; DevOps Infrastructure Engineer</strong><br />
+      <sub>Specializing in Kubernetes (AKS/EKS), Terraform IaC, GitOps (Argo CD), DevSecOps CI/CD pipelines, and Cloud Observability.</sub>
+      <br /><br />
+      <a href="https://github.com/Ahmedsaifan">
+        <img src="https://img.shields.io/badge/GitHub-@Ahmedsaifan-181717?style=flat-square&logo=github" alt="GitHub" />
+      </a>
+      <a href="https://github.com/Ahmedsaifan/azure-aks-devsecops-gitops">
+        <img src="https://img.shields.io/badge/Project-Azure_AKS_DevSecOps-0078D4?style=flat-square&logo=microsoftazure" alt="Project" />
+      </a>
+    </td>
+  </tr>
+</table>
