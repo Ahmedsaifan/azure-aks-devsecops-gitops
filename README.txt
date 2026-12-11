@@ -1,8 +1,46 @@
 AZURE AKS DEVSECOPS & GITOPS
 ============================
 
-Architecture banner: docs/architecture-banner.svg
-The rendered banner appears at the top of README.md (GitHub does not render images in plain-text README.txt).
+FIGURE 1. END-TO-END ARCHITECTURE FLOW
+=====================================
+Rendered banner counterpart in README.md: docs/architecture-banner.svg
+
+  [Developer / Git push]
+            |
+            v
+  [GitHub Actions: tests + CI]
+            |
+            v
+  [SonarQube: Quality Gate]
+            | gate passes
+            v
+  [Trivy: configuration + secret scan]
+            |
+            v
+  [Docker build]
+            |
+            v
+  [Trivy: container image scan]
+            |
+            v
+  [Docker Hub: push commit-SHA image]
+            |
+            v
+  [Argo CD: sync GitOps manifest]
+            |
+            v
+  [Azure AKS: deploy application]
+            |
+            +---- runtime telemetry ---->
+                  [Grafana Alloy: AKS metrics, events, pod logs]
+                                   |
+                                   v
+                  [Grafana Cloud: monitoring]
+
+AKS nodes pull the commit-SHA image from Docker Hub. Argo CD applies the desired
+Kubernetes manifests from Git; Grafana Alloy sends AKS telemetry to Grafana Cloud.
+This is the target architecture. Cloud resources and external services require
+user account configuration and deployment.
 
 1. PROJECT OVERVIEW
 -------------------
@@ -11,14 +49,13 @@ A Python API and delivery workflow for Azure Kubernetes Service (AKS). The repos
 2. ARCHITECTURE & DATA FLOW
 ---------------------------
 Developer push / pull request
-  -> GitHub Actions runs tests and Trivy configuration/secret scanning (HIGH/CRITICAL findings fail)
-  -> SonarQube Cloud (formerly SonarCloud) checks code and coverage against its Quality Gate
-  -> Docker build and Trivy image vulnerability scan (fixable HIGH/CRITICAL fails; unfixed findings are ignored)
+  -> GitHub Actions runs tests
+  -> SonarQube Cloud checks code and coverage against its Quality Gate
+  -> Trivy scans configuration and repository secrets (HIGH/CRITICAL findings fail)
+  -> Docker builds the application image; Trivy scans it (fixable HIGH/CRITICAL findings fail; unfixed vulnerabilities are ignored)
   -> Docker Hub receives a commit-SHA-tagged image on configured main-branch pushes
   -> CI updates k8s/deployment.yaml; Argo CD reconciles the desired version on Azure AKS
   -> Grafana Alloy sends AKS metrics, events, and pod logs to Grafana Cloud
-
-The diagram is a target architecture. Service credentials and cloud resources require user configuration and deployment.
 
 3. TECH STACK
 -------------
