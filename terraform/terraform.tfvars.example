@@ -1,0 +1,5 @@
+# Review regional SKU availability and pricing before applying.
+name_prefix  = "aks-devsecops-lab"
+location     = "eastus2"
+node_vm_size = "Standard_D2s_v5"
+node_count   = 1
