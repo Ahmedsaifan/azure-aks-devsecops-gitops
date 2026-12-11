@@ -11,9 +11,9 @@ A Python API and delivery workflow for Azure Kubernetes Service (AKS). The repos
 2. ARCHITECTURE & DATA FLOW
 ---------------------------
 Developer push / pull request
-  -> GitHub Actions runs tests and Trivy configuration/secret scanning
+  -> GitHub Actions runs tests and Trivy configuration/secret scanning (HIGH/CRITICAL findings fail)
   -> SonarQube Cloud (formerly SonarCloud) checks code and coverage against its Quality Gate
-  -> Docker build and Trivy image vulnerability scan (unfixed HIGH/CRITICAL fails)
+  -> Docker build and Trivy image vulnerability scan (fixable HIGH/CRITICAL fails; unfixed findings are ignored)
   -> Docker Hub receives a commit-SHA-tagged image on configured main-branch pushes
   -> CI updates k8s/deployment.yaml; Argo CD reconciles the desired version on Azure AKS
   -> Grafana Alloy sends AKS metrics, events, and pod logs to Grafana Cloud
@@ -48,6 +48,7 @@ k8s/argocd-app.yaml                  Argo CD Application
 k8s/grafana-cloud-values.yaml        Grafana Cloud monitoring / Alloy chart values
 terraform/main.tf                    Resource group and AKS cluster
 terraform/terraform.tfvars.example   Example lab settings
+terraform/.gitignore                 Local Terraform state and variable exclusions
 sonar-project.properties             SonarQube Cloud analysis settings
 .gitignore                           Local state and secret-file exclusions
 README.md                            Rendered documentation and banner

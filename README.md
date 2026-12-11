@@ -10,9 +10,9 @@ A small Python API and end-to-end delivery workflow for Azure Kubernetes Service
 
 ## 2. Architecture & data flow
 
-1. A pull request or push runs unit tests and Trivy configuration/secret scanning in GitHub Actions.
+1. A pull request or push runs unit tests and Trivy configuration/secret scanning in GitHub Actions; HIGH/CRITICAL findings fail the scan.
 2. SonarQube Cloud (formerly SonarCloud) analyzes the code and coverage. CI waits for its configured Quality Gate and fails if required Sonar settings are missing or the gate does not pass.
-3. GitHub Actions builds the container image. Trivy scans the image and fails on unfixed HIGH or CRITICAL vulnerabilities.
+3. GitHub Actions builds the container image. Trivy scans the image and fails on fixable HIGH or CRITICAL vulnerabilities; unfixed vulnerabilities are ignored.
 4. On pushes to `main`, configured Docker Hub credentials allow CI to publish the tested image with an immutable commit-SHA tag and update the Kubernetes deployment manifest.
 5. Argo CD watches the manifests and synchronizes the desired image version to AKS using a rolling update.
 6. Grafana Kubernetes Monitoring deploys Alloy collectors for cluster metrics, events, and pod logs. They send telemetry to Grafana Cloud using credentials stored in a Kubernetes Secret, not in Git.
