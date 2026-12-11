@@ -3,10 +3,11 @@ name: CI and DevSecOps
 on:
   push:
     branches: [main]
-    paths-ignore: [README.md, docs/**, k8s/deployment.yaml]
+    paths-ignore: [README.md, README.txt, docs/**, k8s/deployment.yaml]
   pull_request:
     branches: [main]
-    paths-ignore: [README.md, docs/**, k8s/deployment.yaml]
+    paths-ignore: [README.md, README.txt, docs/**, k8s/deployment.yaml]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,42 +17,78 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-        name: Check out source
-      - uses: actions/setup-python@v5
-        name: Set up Python
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
+
       - name: Install dependencies
         run: python -m pip install -r app/requirements-dev.txt
+
       - name: Run unit tests with coverage
         env:
           PYTHONPATH: app
         run: pytest app/ --cov=app --cov-report=xml:coverage.xml --cov-report=term-missing
-      - name: Analyze with SonarCloud
-        if: ${{ env.SONAR_TOKEN != '' && vars.SONAR_PROJECT_KEY != '' && vars.SONAR_ORGANIZATION != '' }}
-        uses: SonarSource/sonarqube-scan-action@v5
+
+      - name: Validate SonarQube Cloud configuration
+        run: |
+          set -euo pipefail
+          test -n "$SONAR_TOKEN" || { echo "::error::Set the SONAR_TOKEN Actions secret."; exit 1; }
+          test -n "$SONAR_PROJECT_KEY" || { echo "::error::Set the SONAR_PROJECT_KEY Actions variable."; exit 1; }
+          test -n "$SONAR_ORGANIZATION" || { echo "::error::Set the SONAR_ORGANIZATION Actions variable."; exit 1; }
+
+      - name: Analyze with SonarQube Cloud and enforce Quality Gate
+        uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703 # v5
         with:
           args: >
             -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
             -Dsonar.qualitygate.wait=true
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: Scan Kubernetes and Terraform configuration and repository secrets
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: misconfig,secret
+          format: table
+          exit-code: '1'
+          severity: HIGH,CRITICAL
+
       - name: Build container image
         run: docker build --tag "devsecops-api:${GITHUB_SHA}" --file app/Dockerfile app
-      - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@v0.36.0
+
+      - name: Scan container image for vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
+          scan-type: image
           image-ref: devsecops-api:${{ github.sha }}
+          scanners: vuln
           format: table
           exit-code: '1'
           ignore-unfixed: true
           vuln-type: os,library
           severity: HIGH,CRITICAL
+
+      - name: Validate Docker Hub configuration for main
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          set -euo pipefail
+          test -n "$DOCKERHUB_USERNAME" || { echo "::error::Set the DOCKERHUB_USERNAME Actions secret."; exit 1; }
+          test -n "$DOCKERHUB_TOKEN" || { echo "::error::Set the DOCKERHUB_TOKEN Actions secret."; exit 1; }
+
       - name: Publish image and update GitOps manifest
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != '' }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         env:
           IMAGE_TAG: ${{ github.sha }}
         run: |
@@ -63,6 +100,7 @@ jobs:
           IMAGE="$image" python - <<'PY'
           import os
           from pathlib import Path
+
           manifest = Path("k8s/deployment.yaml")
           lines = manifest.read_text().splitlines()
           for index, line in enumerate(lines):
@@ -73,6 +111,7 @@ jobs:
               raise SystemExit("No image entry found in k8s/deployment.yaml")
           manifest.write_text("\n".join(lines) + "\n")
           PY
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add k8s/deployment.yaml
