@@ -6,18 +6,18 @@
 
 ## 1. Project overview
 
-A small Python API and end-to-end delivery workflow for Azure Kubernetes Service (AKS). The repository contains the service and tests, container build, GitHub Actions CI workflow, Kubernetes and Argo CD manifests, and Terraform starter configuration. Cloud infrastructure and external integrations require account setup and deployment; no Azure resources are created automatically.
+A small Python API and end-to-end delivery workflow for Azure Kubernetes Service (AKS). The repository includes application code and tests, a container build, GitHub Actions CI, Kubernetes and Argo CD manifests, Terraform starter configuration, and Grafana Kubernetes Monitoring values. No Azure resources or third-party integrations are created automatically; configure your accounts and review all cloud changes before deployment.
 
 ## 2. Architecture & data flow
 
-1. A pull request or push runs tests and builds the container in GitHub Actions.
-2. If configured, SonarCloud analyzes code and coverage and waits for the configured quality gate.
-3. Trivy scans the image and fails the workflow on unfixed HIGH or CRITICAL vulnerabilities.
-4. On `main`, configured Docker Hub credentials enable publishing an image tagged with the commit SHA. The workflow updates the Kubernetes deployment manifest to that tag.
-5. Argo CD watches the manifests and synchronizes the desired application version to AKS with a rolling update.
-6. Grafana Alloy can collect cluster telemetry and send it to Grafana Cloud after you configure your stack.
+1. A pull request or push runs unit tests and Trivy configuration/secret scanning in GitHub Actions.
+2. SonarQube Cloud (formerly SonarCloud) analyzes the code and coverage. CI waits for its configured Quality Gate and fails if required Sonar settings are missing or the gate does not pass.
+3. GitHub Actions builds the container image. Trivy scans the image and fails on unfixed HIGH or CRITICAL vulnerabilities.
+4. On pushes to `main`, configured Docker Hub credentials allow CI to publish the tested image with an immutable commit-SHA tag and update the Kubernetes deployment manifest.
+5. Argo CD watches the manifests and synchronizes the desired image version to AKS using a rolling update.
+6. Grafana Kubernetes Monitoring deploys Alloy collectors for cluster metrics, events, and pod logs. They send telemetry to Grafana Cloud using credentials stored in a Kubernetes Secret, not in Git.
 
-The banner represents the target architecture. Cloud services must be configured and deployed separately.
+The banner illustrates the target architecture. Cloud resources and external services require your own account configuration and deployment.
 
 ## 3. Tech stack
 
@@ -26,11 +26,11 @@ The banner represents the target architecture. Cloud services must be configured
 | Cloud and orchestration | Microsoft Azure, Azure Kubernetes Service |
 | API and metrics | Python 3.12, Flask, Prometheus client, Gunicorn |
 | CI | GitHub Actions |
-| Code quality | SonarCloud (optional integration) |
-| Container scanning | Trivy |
-| Registry | Docker Hub |
+| Code quality | SonarQube Cloud / SonarCloud Quality Gate |
+| Vulnerability and configuration scanning | Trivy |
+| Image registry | Docker Hub |
 | GitOps | Argo CD |
-| Observability | Grafana Alloy, Grafana Cloud |
+| Observability | Grafana Kubernetes Monitoring, Alloy, Grafana Cloud |
 | Infrastructure as code | Terraform, AzureRM provider |
 | Tests | pytest, pytest-cov |
 
@@ -38,31 +38,34 @@ The banner represents the target architecture. Cloud services must be configured
 
 ```text
 azure-aks-devsecops-gitops/
-├── .github/workflows/ci-devsecops.yml # Tests, quality analysis, scan, publish, GitOps update
+├── .github/workflows/ci-devsecops.yml # Tests, Sonar gate, Trivy scans, image publish, GitOps update
 ├── app/
 │   ├── app.py                         # Flask API: /health and /metrics
 │   ├── test_app.py                    # API tests
 │   ├── requirements.txt               # Runtime dependencies
 │   ├── requirements-dev.txt           # Test dependencies
-│   └── Dockerfile                     # Multi-stage non-root container
-├── docs/architecture-banner.svg       # Architecture banner
+│   ├── Dockerfile                     # Multi-stage non-root container
+│   └── .dockerignore                  # Excludes local and non-runtime files from build context
+├── docs/architecture-banner.svg       # README architecture banner
 ├── k8s/
 │   ├── deployment.yaml                # Deployment and ClusterIP Service
-│   └── argocd-app.yaml                 # Argo CD Application resource
+│   ├── argocd-app.yaml                # Argo CD Application
+│   └── grafana-cloud-values.yaml      # Grafana Kubernetes Monitoring / Alloy configuration
 ├── terraform/
 │   ├── main.tf                        # Azure resource group and AKS cluster
 │   ├── terraform.tfvars.example       # Example lab settings
 │   └── .gitignore                     # Ignore local state and variables
 ├── .gitignore
-├── sonar-project.properties           # SonarCloud analysis settings
-└── README.md
+├── sonar-project.properties           # SonarQube Cloud analysis settings
+├── README.md                          # Rendered README with banner
+└── README.txt                         # Plain-text companion
 ```
 
 ## 5. Setup and execution
 
 ### Prerequisites
 
-Python 3.12, Docker, Azure CLI, Terraform 1.6+, kubectl, and Git. Azure, Docker Hub, SonarCloud, and Grafana Cloud accounts are needed only for their integrations.
+Python 3.12, Docker, Azure CLI, Terraform 1.6+, kubectl, Helm 3, and Git. Azure, Docker Hub, SonarQube Cloud, and Grafana Cloud accounts are needed only for their integrations.
 
 ### Run locally
 
@@ -74,7 +77,7 @@ PYTHONPATH=app pytest app/ --cov=app --cov-report=term-missing
 python app/app.py
 ```
 
-The API listens on port `8080`; check `http://localhost:8080/health` and `/metrics`.
+The API listens on port `8080`; check `http://localhost:8080/health` and `http://localhost:8080/metrics`.
 
 ```bash
 docker build -t devsecops-api:local -f app/Dockerfile app
@@ -83,11 +86,13 @@ docker run --rm -p 8080:8080 devsecops-api:local
 
 ### Configure GitHub Actions
 
-In **Settings → Secrets and variables → Actions**, set secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` to enable publishing and manifest updates. Create a Docker Hub repository named `azure-aks-devsecops-gitops`. For SonarCloud, set secret `SONAR_TOKEN` and variables `SONAR_PROJECT_KEY`, `SONAR_ORGANIZATION`; configure the quality gate in SonarCloud. Tests, build, and Trivy run without these optional credentials. Enable Actions write permission under **Settings → Actions → General → Workflow permissions** for the manifest update. Branch protection may restrict bot pushes.
+In **Settings → Secrets and variables → Actions**, add secrets `SONAR_TOKEN`, `DOCKERHUB_USERNAME`, and `DOCKERHUB_TOKEN`; add variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION`. Configure the SonarQube Cloud Quality Gate in that service. The workflow fails with an explicit error if Sonar settings are missing. Docker Hub credentials are required for pushes to `main`; create the `azure-aks-devsecops-gitops` image repository under your Docker Hub account.
+
+Allow the workflow to write repository contents under **Settings → Actions → General → Workflow permissions** so the manifest update can be committed. Branch protection may prevent direct bot pushes and must be configured accordingly. Pull requests from forks do not receive repository secrets, so the required Sonar gate cannot pass for those runs without an approved secure alternative.
 
 ### Provision AKS
 
-> **Cost warning:** AKS, virtual machines, networking, load balancers, and monitoring can incur charges. Check current Azure pricing, quota, and regional SKU availability; set a budget alert; review the Terraform plan; and destroy the cluster when finished.
+> **Cost warning:** AKS, virtual machines, networking, load balancers, and monitoring can incur charges. Check current Azure pricing, subscription quota, and regional SKU availability; set a budget alert; review the Terraform plan; and destroy the cluster when finished.
 
 ```bash
 az login
@@ -119,14 +124,28 @@ kubectl -n devsecops-lab get deployments,pods,services
 
 Argo CD is set to automated sync, pruning, and self-healing. The Service is `ClusterIP`; external access requires a separately configured ingress or load balancer and may cost extra.
 
-### Configure Grafana Cloud
+### Configure Grafana Cloud monitoring
 
-Create a Grafana Cloud stack and use its Kubernetes monitoring instructions to install and configure Alloy. Store tokens in a Kubernetes Secret or supported secret manager, never in Git. Verify data arrives before relying on dashboards or alerts.
+1. In Grafana Cloud, create an access policy/token with write permissions for Prometheus metrics and Loki logs. Obtain the metrics and logs URLs and instance/user IDs for your stack.
+2. Before installing the chart, create the `monitoring` namespace and a `grafana-cloud-credentials` Secret there. It must contain the keys `metricsUser`, `metricsToken`, `logsUser`, and `logsToken`. Supply values from a secure local secret manager/terminal; do not put real values in Git or shell history.
+3. Replace the example metrics and logs URLs in `k8s/grafana-cloud-values.yaml` with the endpoints shown for your Grafana Cloud stack. Set the cluster label if desired.
+4. Install the pinned Grafana Kubernetes Monitoring chart:
+
+```bash
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+helm upgrade --install k8s-monitoring grafana/k8s-monitoring \
+  --namespace monitoring --create-namespace --version 4.6.3 \
+  --values k8s/grafana-cloud-values.yaml
+```
+
+The values enable Alloy collectors for cluster metrics, cluster events, and pod logs, plus kube-state-metrics and node-exporter. Verify telemetry in Grafana Cloud before relying on dashboards or alerts. Chart values and endpoint formats can evolve; check the current chart documentation before upgrading the pinned version.
 
 ### Tear down
 
 ```bash
+helm uninstall k8s-monitoring --namespace monitoring
 terraform -chdir=terraform destroy
 ```
 
-Verify the Azure resource group is removed; separately clean up registry images and paid monitoring features you no longer need.
+Verify the Azure resource group is removed; separately clean up registry images, the monitoring namespace/Secret, and paid Grafana Cloud features you no longer need.

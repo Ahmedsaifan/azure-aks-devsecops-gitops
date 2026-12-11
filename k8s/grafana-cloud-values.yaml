@@ -1,0 +1,52 @@
+cluster:
+  name: aks-devsecops-lab
+
+destinations:
+  grafana-cloud-metrics:
+    type: prometheus
+    url: https://prometheus-prod-<region>.grafana.net/api/prom/push
+    auth:
+      type: basic
+      usernameKey: metricsUser
+      passwordKey: metricsToken
+    secret:
+      create: false
+      name: grafana-cloud-credentials
+      namespace: monitoring
+  grafana-cloud-logs:
+    type: loki
+    url: https://logs-prod-<region>.grafana.net/loki/api/v1/push
+    auth:
+      type: basic
+      usernameKey: logsUser
+      passwordKey: logsToken
+    secret:
+      create: false
+      name: grafana-cloud-credentials
+      namespace: monitoring
+
+clusterMetrics:
+  enabled: true
+  collector: alloy-metrics
+
+clusterEvents:
+  enabled: true
+  collector: alloy-singleton
+
+podLogsViaLoki:
+  enabled: true
+  collector: alloy-logs
+
+collectors:
+  alloy-metrics:
+    presets: [clustered, statefulset]
+  alloy-singleton:
+    presets: [singleton]
+  alloy-logs:
+    presets: [filesystem-log-reader, daemonset]
+
+telemetryServices:
+  kube-state-metrics:
+    deploy: true
+  node-exporter:
+    deploy: true
