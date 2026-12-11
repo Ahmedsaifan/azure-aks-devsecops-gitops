@@ -42,7 +42,7 @@ jobs:
       - name: Build container image
         run: docker build --tag "devsecops-api:${GITHUB_SHA}" --file app/Dockerfile app
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: devsecops-api:${{ github.sha }}
           format: table
